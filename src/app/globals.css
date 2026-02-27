@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/*
+ * Calm UI Design System — Color Tokens
+ * Sage Greens, Warm Neutrals, and Charcoal palette
+ * All values in oklch for Shadcn/ui v2+ compatibility
+ */
+
+@theme inline {
+  --color-background: oklch(0.98 0.005 80);
+  --color-foreground: oklch(0.22 0.01 260);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.22 0.01 260);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.22 0.01 260);
+  --color-primary: oklch(0.62 0.06 155);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary: oklch(0.82 0.04 80);
+  --color-secondary-foreground: oklch(0.22 0.01 260);
+  --color-muted: oklch(0.94 0.01 80);
+  --color-muted-foreground: oklch(0.5 0.01 260);
+  --color-accent: oklch(0.93 0.03 155);
+  --color-accent-foreground: oklch(0.22 0.01 260);
+  --color-destructive: oklch(0.58 0.14 25);
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-border: oklch(0.9 0.01 80);
+  --color-input: oklch(0.9 0.01 80);
+  --color-ring: oklch(0.62 0.06 155);
+  --color-chart-1: oklch(0.62 0.06 155);
+  --color-chart-2: oklch(0.82 0.04 80);
+  --color-chart-3: oklch(0.5 0.06 155);
+  --color-chart-4: oklch(0.72 0.08 80);
+  --color-chart-5: oklch(0.58 0.14 25);
+  --color-sidebar: oklch(0.96 0.005 80);
+  --color-sidebar-foreground: oklch(0.22 0.01 260);
+  --color-sidebar-primary: oklch(0.62 0.06 155);
+  --color-sidebar-primary-foreground: oklch(1 0 0);
+  --color-sidebar-accent: oklch(0.93 0.03 155);
+  --color-sidebar-accent-foreground: oklch(0.22 0.01 260);
+  --color-sidebar-border: oklch(0.9 0.01 80);
+  --color-sidebar-ring: oklch(0.62 0.06 155);
+  --radius: 0.75rem;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", var(--font-sans);
+}
+
+/*
+ * Dark mode — Charcoal backgrounds, muted sage accents
+ */
+.dark {
+  --color-background: oklch(0.14 0.005 260);
+  --color-foreground: oklch(0.95 0.005 80);
+  --color-card: oklch(0.18 0.005 260);
+  --color-card-foreground: oklch(0.95 0.005 80);
+  --color-popover: oklch(0.18 0.005 260);
+  --color-popover-foreground: oklch(0.95 0.005 80);
+  --color-primary: oklch(0.68 0.06 155);
+  --color-primary-foreground: oklch(0.14 0.005 260);
+  --color-secondary: oklch(0.26 0.01 260);
+  --color-secondary-foreground: oklch(0.95 0.005 80);
+  --color-muted: oklch(0.22 0.01 260);
+  --color-muted-foreground: oklch(0.65 0.01 80);
+  --color-accent: oklch(0.26 0.02 155);
+  --color-accent-foreground: oklch(0.95 0.005 80);
+  --color-destructive: oklch(0.55 0.14 25);
+  --color-destructive-foreground: oklch(0.95 0.005 80);
+  --color-border: oklch(0.26 0.01 260);
+  --color-input: oklch(0.26 0.01 260);
+  --color-ring: oklch(0.68 0.06 155);
+  --color-sidebar: oklch(0.16 0.005 260);
+  --color-sidebar-foreground: oklch(0.95 0.005 80);
+  --color-sidebar-primary: oklch(0.68 0.06 155);
+  --color-sidebar-primary-foreground: oklch(0.14 0.005 260);
+  --color-sidebar-accent: oklch(0.26 0.02 155);
+  --color-sidebar-accent-foreground: oklch(0.95 0.005 80);
+  --color-sidebar-border: oklch(0.26 0.01 260);
+  --color-sidebar-ring: oklch(0.68 0.06 155);
+}
+
+/*
+ * Base styles
+ */
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/*
+ * Accessibility — focus rings
+ */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-ring;
+}
+
+/*
+ * Respect reduced motion preferences
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Skip navigation link — visible only on focus
+ */
+.skip-nav {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:shadow-md;
+}
+
+/*
+ * Scrollbar styling
+ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-border;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/30;
+}
